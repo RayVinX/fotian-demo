@@ -4,24 +4,51 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Fotian · Interactive demo</title>
+<link rel="icon" href="fotian.svg"><link rel="stylesheet" href="brand.css?v=10">
 <style>
 *{box-sizing:border-box}
-body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;background:#f6f9f7;color:#102d26;font:1rem -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{background:#102e2e;color:#fff;display:flex;align-items:center;padding:6px 22px;gap:20px;justify-content:center;position:relative}
-strong{position:absolute;inset-inline-start:24px;font-weight:700;letter-spacing:1.6px;font-size:.75rem;color:#ffc187}
-nav{display:flex;gap:4px}
-a{color:#e1f2ec;text-decoration:none;font-weight:600;font-size:.9375rem;display:block;padding:8px 16px;border-radius:8px;font-size:.875rem}
-a:hover{background:#22594b}
-a[aria-current]{background:#fff6e9;color:#133d3c}
-span{position:absolute;inset-inline-end:24px;font-size:.8125rem;color:#e0f1eb}
-body.cinema header{display:none}body.cinema{background:#081717}iframe{width:100%;border:0;min-height:0;flex:1}
-@media(max-width:700px){strong,span{display:none}header{justify-content:center;padding:5px 6px}nav{width:100%;justify-content:space-evenly}a{font-size:.875rem;text-align:center;padding:8px 12px;flex:1}}
-html[dir=rtl] strong{letter-spacing:0}
-@media(max-width:360px){a{padding-inline:5px}}
+:root{--bg:#f5f5f6;--text:#686970;--ink:#17171a;--selected:#fff;--edge:#e9e9ec}
+:root[data-mode=oled]{--bg:#080808;--text:#aaaab1;--ink:#fafafa;--selected:#242427;--edge:#202023;color-scheme:dark}
+body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink)}
+header{display:flex;align-items:center;padding:6px 3%;gap:14px;justify-content:center;position:relative;border-bottom:1px solid var(--edge);background:var(--bg);transition:background .26s}
+strong{position:absolute;inset-inline-start:3%;display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:1.5px;font-size:10px;color:var(--text)}
+strong:before{content:"";background:#ff5726;width:7px;height:7px;border-radius:50%}
+nav{display:flex;gap:4px;align-items:center}
+a{color:var(--text);display:block;padding:7px 20px;border-radius:26px;text-decoration:none;font-size:13px;font-weight:700;line-height:19px}
+a:hover{color:var(--ink)}
+a[aria-current]{background:var(--selected);box-shadow:0 1px 5px #0000000a,0 0 0 1px #88888815;color:var(--ink)}
+button{display:flex;cursor:pointer;position:absolute;inset-inline-end:3%;font-size:12px;align-items:center;justify-content:center;gap:7px;font-weight:700;background:none;border:none;color:var(--ink);padding:5px;min-width:36px;min-height:36px;border-radius:22px}
+button:hover{background:var(--selected)}
+button svg{width:18px;height:18px}
+#sun,[data-mode=oled] #moon{display:none}
+[data-mode=oled] #sun{display:block;color:#ff8753}
+body.cinema header{display:none}body.cinema{background:black}iframe{width:100%;border:0;min-height:0;flex:1;color-scheme:inherit}
+@media(max-width:670px){button span,strong{display:none}header{padding:5px 9px;gap:6px}nav{width:100%;gap:1px}a{font-size:12px;text-align:center;padding:5px 4px;flex:1}button{position:static;border-inline-start:1px solid var(--edge);border-radius:0;min-height:31px;min-width:39px;padding-inline-start:11px}}
+@media(min-width:1150px){
+ body{flex-direction:row}
+ header{width:89px;flex-shrink:0;padding:25px 9px;display:flex;flex-direction:column;justify-content:flex-start;gap:28px;border-bottom:0;border-inline-end:1px solid var(--edge)}
+ header strong{position:static;flex-direction:column;font-size:10px;gap:11px}
+ strong:before{width:36px;height:36px;border-radius:11px;background:url(fotian.svg) center/contain}
+ nav{flex-direction:column;gap:9px;width:100%}
+ a{width:100%;border-radius:19px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 2px}
+ a:before{content:"";mask:var(--pictogram) center/contain no-repeat;background:currentColor;width:22px;height:22px}
+ a[aria-current]{background:var(--ink);color:var(--bg);box-shadow:none}
+ a[aria-current]:before{background:#ff632b}
+ a:nth-child(1){--pictogram:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16l1 14H3L4 7zM8 10V6a4 4 0 018 0v4'/%3E%3C/svg%3E")}
+ a:nth-child(2){--pictogram:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 9l3-6h14l3 6M4 12v9h16v-9M9 21v-6h6v6M2 9a2.5 2.5 0 005 0 2.5 2.5 0 005 0 2.5 2.5 0 005 0 2.5 2.5 0 005 0z'/%3E%3C/svg%3E")}
+ a:nth-child(3){--pictogram:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'/%3E%3C/svg%3E")}
+ button{position:static;margin-top:auto;flex-direction:column;gap:8px;font-size:11px;line-height:16px;min-height:68px;width:71px;border-radius:18px}
+ button svg{width:21px;height:21px}
+ iframe{width:0;height:100dvh}
+}
+@media(max-width:670px){button:hover{background:none}}
 </style>
 </head>
 <body>
-<header><strong>FOTIAN DEMO</strong><nav aria-label="Demo workspaces"><a href="#marketplace">Shopper</a><a href="#partner">Partner</a><a href="#admin">Admin</a></nav><span>Sample data</span></header>
+<header><strong>FOTIAN DEMO</strong><nav aria-label="Demo workspaces"><a href="#marketplace">Shopper</a><a href="#partner">Partner</a><a href="#admin">Admin</a></nav>
+<button id="appearance" type="button" aria-label="OLED black">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path id="moon" d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/><g id="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg>
+<span>OLED black</span></button></header>
 <iframe allow="autoplay; fullscreen; camera; microphone" title="Fotian"></iframe>
 <script>
 const links=[...document.querySelectorAll('nav a')],frame=document.querySelector('iframe');
@@ -29,13 +56,27 @@ const links=[...document.querySelectorAll('nav a')],frame=document.querySelector
 const url = new URL(location.href)
 const requestedLanguage = url.searchParams.get('lang')
 if (['ar','en'].includes(requestedLanguage)) localStorage.setItem('language',requestedLanguage)
+const modeKey='fotian-appearance'
+const modeButton=document.getElementById('appearance')
+function appearance(){
+ const dark=localStorage.getItem(modeKey)==='oled'
+ document.documentElement.dataset.mode=dark?'oled':'light'
+ const ar=document.documentElement.lang==='ar'
+ const label=ar?(dark?'الوضع الفاتح':'الوضع الداكن'):(dark?'Light mode':'OLED black')
+ modeButton.setAttribute('aria-label',label)
+ modeButton.querySelector('span').textContent=label
+}
+modeButton.onclick=()=>{
+ localStorage.setItem(modeKey,localStorage.getItem(modeKey)==='oled'?'light':'oled')
+ appearance()
+}
 function localize(){
   const lang = localStorage.getItem('language') || (navigator.language.split('-')[0]==='ar'?'ar':'en')
   const ar = lang === 'ar'
   document.documentElement.dir=ar?'rtl':'ltr'
   document.documentElement.lang=lang
-  document.querySelector('strong').textContent=ar?'فوتيان التجريبي':'FOTIAN DEMO'
-  document.querySelector('span').textContent=ar?'بيانات تجريبية':'Sample data'
+  document.querySelector('strong').textContent=ar?'تجريبي':'DEMO'
+  appearance()
   document.querySelector('nav').setAttribute('aria-label', ar?'مساحات العرض التجريبي':'Demo workspaces')
   links.forEach((link,i)=>link.textContent=(ar?['المتسوق','الشريك','الإدارة']:['Shopper','Partner','Admin'])[i])
   const current=links.find(a=>a.hasAttribute('aria-current'))||links[0]
@@ -43,6 +84,7 @@ function localize(){
   document.title=frame.title+(ar?' · عرض تجريبي':' · Demo')
 }
 addEventListener('storage',event=>{
+  if(event.key===modeKey)appearance()
   if(event.key!=='language')return
   localize()
   const current=new URL(location.href)
@@ -59,7 +101,7 @@ function show(){
   active.setAttribute('aria-current','page')
   localize()
   const address=new URL(active.hash.slice(1)+'.html',location.href)
-  address.searchParams.set('v','9')
+  address.searchParams.set('v','10')
   const id=new URL(location.href).searchParams.get('reel')
   if(id&&active===links[0])address.searchParams.set('reel',id)
   const product=new URL(location.href).searchParams.get('product')

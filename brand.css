@@ -1,0 +1,28 @@
+@font-face{font-family:Manrope;src:url(./assets/font/manrope.woff2) format('woff2');font-weight:200 900;font-display:swap}
+@font-face{font-family:FotianArabic;src:url(./assets/font/arabic.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+html,body,div,input,textarea,button,select,a,span,p,h1,h2,strong,b{font-family:Manrope,FotianArabic,sans-serif!important;-webkit-font-smoothing:antialiased}
+html[lang=ar] :is(div,span,button,input,textarea){letter-spacing:normal!important}
+html{scrollbar-width:thin;scrollbar-color:#81818a66 transparent}
+*{scrollbar-width:thin;scrollbar-color:#81818a66 transparent}
+:focus-visible{outline:2px solid #ff692f!important;outline-offset:2px}
+::selection{color:white;background:#d6400e}
+[data-testid="object-shot"]{filter:drop-shadow(0 13px 12px #260d053b)}
+@media(prefers-reduced-motion:no-preference){
+ :is([role=button],[role=tab],button,a){transition:background-color .22s,color .2s,box-shadow .22s,opacity .2s,scale .2s cubic-bezier(.2,.8,.4,1)}
+ :is([role=button],[role=tab],button,a):active{scale:.965}
+ [data-testid=product-image] div{transition:transform .46s cubic-bezier(.26,.66,.1,1)}
+ [data-testid=product-card]{animation:uncover .42s cubic-bezier(.21,.75,.2,1) backwards}
+ [data-testid=product-card]:nth-child(4n+2){animation-delay:.045s}
+ [data-testid=product-card]:nth-child(4n+3){animation-delay:.09s}
+ [data-testid=product-card]:nth-child(4n+4){animation-delay:.135s}
+ [data-testid=message-bubble]{animation:uncover .27s ease-out backwards}
+ [data-testid=screen-scroll], [data-testid=app-canvas], [data-testid=policy-gate]{transition:background-color .24s}
+ [data-testid=portrait]{animation:uncover .48s cubic-bezier(.2,.72,.24,1) backwards}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ [role=button]:hover,[role=tab]:hover{opacity:.83}
+ [data-testid=product-card]:hover [data-testid=product-image] div{transform:scale(1.055)}
+ [data-testid=product-card]:hover [data-testid=product-image]{box-shadow:0 9px 24px #00000012}
+}
+@keyframes uncover{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
