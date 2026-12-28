@@ -58,9 +58,16 @@ function show(){
   active.setAttribute('aria-current','page')
   localize()
   const address=new URL(active.hash.slice(1)+'.html',location.href)
-  address.searchParams.set('v','4')
+  address.searchParams.set('v','5')
   const id=new URL(location.href).searchParams.get('reel')
   if(id&&active===links[0])address.searchParams.set('reel',id)
+  const product=new URL(location.href).searchParams.get('product')
+  if(product&&active===links[0]&&!id){
+    address.searchParams.set('product',product)
+    const current=new URL(location.href)
+    current.searchParams.delete('product')
+    history.replaceState(null,'',current)
+  }
   frame.src=address.href
 }
 addEventListener('message',e=>{
