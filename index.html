@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Fotian · Interactive demo</title>
-<link rel="icon" href="fotian.svg"><link rel="stylesheet" href="brand.css?v=11">
+<link rel="icon" href="fotian.svg"><link rel="stylesheet" href="brand.css?v=12">
 <style>
 *{box-sizing:border-box}
 :root{--bg:#f5f5f6;--text:#686970;--ink:#17171a;--selected:#fff;--edge:#e9e9ec}
@@ -101,7 +101,7 @@ function show(){
   active.setAttribute('aria-current','page')
   localize()
   const address=new URL(active.hash.slice(1)+'.html',location.href)
-  address.searchParams.set('v','11')
+  address.searchParams.set('v','12')
   const id=new URL(location.href).searchParams.get('reel')
   if(id&&active===links[0])address.searchParams.set('reel',id)
   const product=new URL(location.href).searchParams.get('product')
