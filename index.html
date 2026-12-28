@@ -8,14 +8,16 @@
 *{box-sizing:border-box}
 body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;background:#f6f9f7;color:#102d26;font:1rem -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 header{background:#102e2e;color:#fff;display:flex;align-items:center;padding:6px 22px;gap:20px;justify-content:center;position:relative}
-strong{position:absolute;left:24px;font-weight:700;letter-spacing:1.6px;font-size:.75rem;color:#ffc187}
+strong{position:absolute;inset-inline-start:24px;font-weight:700;letter-spacing:1.6px;font-size:.75rem;color:#ffc187}
 nav{display:flex;gap:4px}
 a{color:#e1f2ec;text-decoration:none;font-weight:600;font-size:.9375rem;display:block;padding:8px 16px;border-radius:8px;font-size:.875rem}
 a:hover{background:#22594b}
 a[aria-current]{background:#fff6e9;color:#133d3c}
-span{position:absolute;right:24px;font-size:.8125rem;color:#e0f1eb}
+span{position:absolute;inset-inline-end:24px;font-size:.8125rem;color:#e0f1eb}
 body.cinema header{display:none}body.cinema{background:#081717}iframe{width:100%;border:0;min-height:0;flex:1}
 @media(max-width:700px){strong,span{display:none}header{justify-content:center;padding:5px 6px}nav{width:100%;justify-content:space-evenly}a{font-size:.875rem;text-align:center;padding:8px 12px;flex:1}}
+html[dir=rtl] strong{letter-spacing:0}
+@media(max-width:360px){a{padding-inline:5px}}
 </style>
 </head>
 <body>
@@ -23,7 +25,44 @@ body.cinema header{display:none}body.cinema{background:#081717}iframe{width:100%
 <iframe allow="autoplay; fullscreen" title="Fotian"></iframe>
 <script>
 const links=[...document.querySelectorAll('nav a')],frame=document.querySelector('iframe');
-function show(){document.body.classList.remove("cinema");const active=links.find(a=>a.hash===location.hash)||links[0];for(const link of links)link.removeAttribute('aria-current');active.setAttribute('aria-current','page');frame.title='Fotian '+active.textContent;const address=new URL(active.hash.slice(1)+'.html',location.href);const id=new URL(location.href).searchParams.get('reel');if(id&&active===links[0])address.searchParams.set('reel',id);frame.src=address.href;document.title=frame.title+' · Demo'}
+
+const url = new URL(location.href)
+const requestedLanguage = url.searchParams.get('lang')
+if (['ar','en'].includes(requestedLanguage)) localStorage.setItem('language',requestedLanguage)
+function localize(){
+  const lang = localStorage.getItem('language') || (navigator.language.split('-')[0]==='ar'?'ar':'en')
+  const ar = lang === 'ar'
+  document.documentElement.dir=ar?'rtl':'ltr'
+  document.documentElement.lang=lang
+  document.querySelector('strong').textContent=ar?'فوتيان التجريبي':'FOTIAN DEMO'
+  document.querySelector('span').textContent=ar?'بيانات تجريبية':'Sample data'
+  document.querySelector('nav').setAttribute('aria-label', ar?'مساحات العرض التجريبي':'Demo workspaces')
+  links.forEach((link,i)=>link.textContent=(ar?['المتسوق','الشريك','الإدارة']:['Shopper','Partner','Admin'])[i])
+  const current=links.find(a=>a.hasAttribute('aria-current'))||links[0]
+  frame.title=(ar?'فوتيان ':'Fotian ')+current.textContent
+  document.title=frame.title+(ar?' · عرض تجريبي':' · Demo')
+}
+addEventListener('storage',event=>{
+  if(event.key!=='language')return
+  localize()
+  const current=new URL(location.href)
+  if(current.searchParams.has('lang')){
+    current.searchParams.set('lang',document.documentElement.lang)
+    history.replaceState(null,'',current)
+  }
+})
+function show(){
+  document.body.classList.remove('cinema')
+  const active=links.find(a=>a.hash===location.hash)||links[0]
+  for(const link of links)link.removeAttribute('aria-current')
+  active.setAttribute('aria-current','page')
+  localize()
+  const address=new URL(active.hash.slice(1)+'.html',location.href)
+  address.searchParams.set('v','4')
+  const id=new URL(location.href).searchParams.get('reel')
+  if(id&&active===links[0])address.searchParams.set('reel',id)
+  frame.src=address.href
+}
 addEventListener('message',e=>{
 if(e.origin!==location.origin||e.source!==frame.contentWindow||typeof e.data?.fotianReels!=='boolean')return
 document.body.classList.toggle('cinema',e.data.fotianReels)
