@@ -51,6 +51,7 @@ addEventListener('storage',event=>{
     history.replaceState(null,'',current)
   }
 })
+let thread
 function show(){
   document.body.classList.remove('cinema')
   const active=links.find(a=>a.hash===location.hash)||links[0]
@@ -58,7 +59,7 @@ function show(){
   active.setAttribute('aria-current','page')
   localize()
   const address=new URL(active.hash.slice(1)+'.html',location.href)
-  address.searchParams.set('v','7')
+  address.searchParams.set('v','8')
   const id=new URL(location.href).searchParams.get('reel')
   if(id&&active===links[0])address.searchParams.set('reel',id)
   const product=new URL(location.href).searchParams.get('product')
@@ -68,10 +69,17 @@ function show(){
     current.searchParams.delete('product')
     history.replaceState(null,'',current)
   }
+  if(thread){address.searchParams.set('thread',thread);thread=undefined}
   frame.src=address.href
 }
 addEventListener('message',e=>{
-if(e.origin!==location.origin||e.source!==frame.contentWindow||typeof e.data?.fotianReels!=='boolean')return
+if(e.origin!==location.origin||e.source!==frame.contentWindow)return
+if(['marketplace','partner'].includes(e.data?.fotianSwitch)&&typeof e.data.thread==='string'){
+ thread=e.data.thread
+ location.hash=e.data.fotianSwitch
+ return
+}
+if(typeof e.data?.fotianReels!=='boolean')return
 document.body.classList.toggle('cinema',e.data.fotianReels)
 if(!e.data.fotianReels&&location.search.includes('reel=')){const url=new URL(location.href);url.searchParams.delete('reel');history.replaceState(null,'',url)}
 })
