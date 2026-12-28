@@ -58,7 +58,7 @@ function show(){
   active.setAttribute('aria-current','page')
   localize()
   const address=new URL(active.hash.slice(1)+'.html',location.href)
-  address.searchParams.set('v','6')
+  address.searchParams.set('v','7')
   const id=new URL(location.href).searchParams.get('reel')
   if(id&&active===links[0])address.searchParams.set('reel',id)
   const product=new URL(location.href).searchParams.get('product')
