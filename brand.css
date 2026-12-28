@@ -2,7 +2,7 @@
 @font-face{font-family:FotianArabic;src:url(./assets/font/arabic.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
 html,body,div,input,textarea,button,select,a,span,p,h1,h2,strong,b{font-family:Manrope,FotianArabic,sans-serif!important;-webkit-font-smoothing:antialiased}
 html[lang=ar] :is(div,span,button,input,textarea){letter-spacing:normal!important}
-html{scrollbar-width:thin;scrollbar-color:#81818a66 transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scrollbar-width:thin;scrollbar-color:#81818a66 transparent}
 *{scrollbar-width:thin;scrollbar-color:#81818a66 transparent}
 :focus-visible{outline:2px solid #ff692f!important;outline-offset:2px}
 ::selection{color:white;background:#d6400e}
