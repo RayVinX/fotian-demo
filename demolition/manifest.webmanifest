@@ -1,0 +1,13 @@
+{
+  "name": "Wrecklab",
+  "short_name": "Wrecklab",
+  "description": "A 3D building demolition sandbox.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1f252d",
+  "theme_color": "#92c8de",
+  "icons": [
+    { "src": "wrecklab.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
