@@ -1,0 +1,12 @@
+{
+  "name": "مِسْبَحَة",
+  "short_name": "مِسْبَحَة",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#071432",
+  "theme_color": "#071432",
+  "icons": [{ "src": "./icon.png", "sizes": "512x512", "type": "image/png" }]
+}
